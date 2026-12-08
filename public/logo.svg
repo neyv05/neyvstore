@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Hexagon Body & Outer Orange Border -->
+  <polygon
+    points="256,16 476,143 476,369 256,496 36,369 36,143"
+    fill="#0E1B2B"
+    stroke="#E8722A"
+    stroke-width="24"
+    stroke-linejoin="round"
+  />
+
+  <!-- 'N' Interconnect Lines -->
+  <!-- Left vertical trunk -->
+  <line
+    x1="154"
+    y1="172"
+    x2="154"
+    y2="356"
+    stroke="#E8722A"
+    stroke-width="16"
+    stroke-linecap="round"
+  />
+  <!-- Diagonal crossbar -->
+  <line
+    x1="154"
+    y1="172"
+    x2="358"
+    y2="356"
+    stroke="#E8722A"
+    stroke-width="16"
+    stroke-linecap="round"
+  />
+  <!-- Right vertical trunk -->
+  <line
+    x1="358"
+    y1="172"
+    x2="358"
+    y2="356"
+    stroke="#E8722A"
+    stroke-width="16"
+    stroke-linecap="round"
+  />
+
+  <!-- Central Orange Node on the Diagonal -->
+  <circle cx="256" cy="264" r="16" fill="#E8722A" />
+
+  <!-- 4 Network Corner Nodes: Solid White Center with Orange Enclosure -->
+  <circle
+    cx="154"
+    cy="172"
+    r="28"
+    fill="#FFFFFF"
+    stroke="#E8722A"
+    stroke-width="9"
+  />
+  <circle
+    cx="154"
+    cy="356"
+    r="28"
+    fill="#FFFFFF"
+    stroke="#E8722A"
+    stroke-width="9"
+  />
+  <circle
+    cx="358"
+    cy="172"
+    r="28"
+    fill="#FFFFFF"
+    stroke="#E8722A"
+    stroke-width="9"
+  />
+  <circle
+    cx="358"
+    cy="356"
+    r="28"
+    fill="#FFFFFF"
+    stroke="#E8722A"
+    stroke-width="9"
+  />
+</svg>

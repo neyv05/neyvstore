@@ -1,0 +1,6 @@
+{
+  "name": "NeyvStore — Solutions informatiques, réseaux & sécurité électronique à Dakar",
+  "description": "NeyvStore conçoit, installe, sécurise et maintient vos équipements informatiques, réseaux et systèmes de sécurité électronique à Dakar et environs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

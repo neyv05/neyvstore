@@ -1,0 +1,293 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Sora", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-cream: #f7f4ee;
+  --color-sand: #efe8dc;
+  --color-ink: #08192a;
+  --color-navy: #0e2438;
+  --color-brand: #e8722a;
+  --color-brand-dark: #cf5f1c;
+  /* Variante texte sur fond clair : 5.2:1 sur cream/white (WCAG AA petits textes).
+     Le brand standard reste pour les fonds sombres, icônes et grands chiffres. */
+  --color-brand-deep: #b34e12;
+  --color-brand-deeper: #9a4210;
+  --color-brand-soft: #fcebe0;
+  --color-line: #e5ded2;
+  --color-muted: #5e6c79;
+
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+
+    /* Garde-fous responsive : aucun élément ne doit pouvoir créer un
+       scroll horizontal de page (clip, pas hidden, pour ne pas créer
+       de conteneur de scroll et préserver les ancres). */
+    overflow-x: clip;
+    overflow-wrap: break-word;
+  }
+
+  img,
+  svg,
+  video,
+  iframe {
+    max-width: 100%;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-brand);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, rgba(8, 25, 42, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(8, 25, 42, 0.055) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .grid-lines-dark {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .dot-grid-dark {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Reflection sweep on primary CTA hover */
+  .btn-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.35) 50%, transparent 60%);
+    transform: translateX(-100%);
+    pointer-events: none;
+  }
+
+  .btn-sheen:hover::after,
+  .btn-sheen:focus-visible::after {
+    animation: sheen 0.9s ease forwards;
+  }
+
+  /* Softer divider than a hard border line */
+  .divider-soft {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--color-line), transparent);
+  }
+
+  .hero-scene {
+    perspective: 1300px;
+    transform-style: preserve-3d;
+  }
+
+  .hero-scene__backplate {
+    position: absolute;
+    inset: 0.8rem -0.5rem -0.5rem 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 1.8rem;
+    background: linear-gradient(135deg, rgba(232, 114, 42, 0.2), rgba(255, 255, 255, 0.025) 55%);
+    box-shadow: 0 35px 90px -50px rgba(0, 0, 0, 0.9);
+    transform: translateZ(-36px) rotateY(5deg);
+  }
+
+  .hero-scene__frame {
+    position: relative;
+    transform: rotateY(-7deg) rotateX(3deg);
+    transform-style: preserve-3d;
+    transition: transform 700ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  .hero-scene:hover .hero-scene__frame {
+    transform: rotateY(-2deg) rotateX(1deg) translateZ(8px);
+  }
+
+  .hero-scene__grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    background-size: 38px 38px;
+    mask-image: radial-gradient(ellipse at 70% 35%, black, transparent 75%);
+    opacity: 0.3;
+  }
+
+  .hero-scene__signal {
+    transform: translateZ(48px);
+  }
+
+  .hero-scene__location {
+    transform: translateZ(48px) rotateY(5deg);
+  }
+
+  .surface-3d {
+    transform-style: preserve-3d;
+    transition: transform 500ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  .surface-3d:hover {
+    transform: perspective(1000px) translate3d(0, -7px, 12px) rotateX(1.5deg) rotateY(-0.75deg);
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(232, 114, 42, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(232, 114, 42, 0);
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -22px, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes sheen {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Entrée en scène du Hero : slide-up + fade, orchestrée par delays utilitaires.
+   Toujours invoquée via motion-safe:animate-[...] — sous prefers-reduced-motion
+   l'animation n'est jamais appliquée et le contenu reste pleinement visible. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-floaty {
+  animation: floaty 7s ease-in-out infinite;
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 2.8s ease-in-out infinite;
+}
+
+.animate-drift {
+  animation: drift 16s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .hero-scene__frame,
+  .hero-scene:hover .hero-scene__frame,
+  .surface-3d:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .hero-scene__frame {
+    transform: rotateY(-3deg) rotateX(1deg);
+  }
+}
