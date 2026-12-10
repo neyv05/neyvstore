@@ -1,6 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, CheckCircle2, MapPin, Phone, ShieldCheck } from 'lucide-react';
-import { COMPANY_INFO, WHATSAPP_MESSAGES, getWhatsAppLink } from '../data/content.ts';
+import { ArrowUpRight, CheckCircle2, Phone } from 'lucide-react';
 import { IMAGES } from '../data/images.ts';
 import { WaveDivider } from './ui/WaveDivider.tsx';
 
@@ -76,66 +75,15 @@ export const Hero: React.FC = () => {
 
         {/* Composition photographique */}
         <div className="relative mx-auto w-full max-w-[34rem] motion-safe:animate-[rise-in_0.9s_cubic-bezier(0.22,1,0.36,1)_both] motion-safe:[animation-delay:240ms] lg:col-span-6 lg:max-w-none">
-          <div className="absolute -inset-3 rounded-[2.25rem] border border-white/12" aria-hidden="true" />
-          <div className="relative overflow-hidden rounded-[1.9rem] border border-white/15 bg-navy shadow-[0_40px_90px_-40px_rgba(0,0,0,0.85)]">
-            <div className="relative aspect-[4/3] sm:aspect-[5/4]">
-              <img
-                src={IMAGES.heroInfrastructure}
-                alt="Baie réseau et infrastructure informatique installée par NeyvStore à Dakar"
-                className="absolute inset-0 h-full w-full object-cover"
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-              />
-              <div
-                className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-ink/10"
-                aria-hidden="true"
-              />
-
-              <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-3 sm:inset-x-5 sm:top-5">
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-ink/60 px-3 py-2 text-[9.5px] font-bold uppercase tracking-[0.12em] text-white backdrop-blur">
-                  <ShieldCheck className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
-                  Installation &amp; maintenance
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-ink/60 px-3 py-2 text-[10px] font-semibold text-white backdrop-blur">
-                  <MapPin className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
-                  Dakar
-                </span>
-              </div>
-
-              <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/15 bg-ink/80 p-4 backdrop-blur-md sm:inset-x-5 sm:bottom-5 sm:p-5">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand text-ink">
-                    <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-display text-[13px] font-bold text-white">
-                      Une infrastructure pensée pour durer
-                    </p>
-                    <p className="mt-1 text-[10.5px] leading-relaxed text-white/60 sm:text-[11px]">
-                      Diagnostic · Installation · Configuration · Maintenance
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="absolute -bottom-5 -left-2 hidden items-center gap-3 rounded-2xl border border-white/10 bg-navy px-4 py-3 shadow-xl sm:flex lg:-left-6">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand/15 text-brand">
-              <Phone className="h-4 w-4" aria-hidden="true" />
-            </span>
-            <div>
-              <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-white/60">
-                Appelez-nous
-              </p>
-              <a
-                href={`tel:${COMPANY_INFO.phoneRaw}`}
-                className="mt-0.5 block font-mono text-xs font-semibold text-white transition-colors hover:text-brand"
-              >
-                {COMPANY_INFO.phone}
-              </a>
-            </div>
+          <div className="overflow-hidden rounded-[1.9rem] border border-white/15 shadow-[0_40px_90px_-40px_rgba(0,0,0,0.85)]">
+            <img
+              src={IMAGES.heroInfrastructure}
+              alt="Baie réseau et infrastructure informatique installée par NeyvStore à Dakar"
+              className="aspect-[4/3] w-full object-cover sm:aspect-[5/4]"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+            />
           </div>
         </div>
       </div>
