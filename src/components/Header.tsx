@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, ChevronDown, Mail, MapPin, Menu, MessageCircle, Phone, X } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, Menu, MessageCircle, Phone, X } from 'lucide-react';
 import { COMPANY_INFO, WHATSAPP_MESSAGES, getWhatsAppLink } from '../data/content.ts';
 import { Logo } from './Logo.tsx';
 
@@ -11,15 +11,6 @@ const NAV_LINKS = [
   { label: 'Réalisations', href: '#realisations' },
   { label: 'Blog', href: '#blog' },
   { label: 'Contact', href: '#contact' },
-];
-
-const SERVICE_MENU = [
-  'Maintenance informatique',
-  'Infrastructure réseau',
-  'Vidéosurveillance',
-  "Contrôle d'accès",
-  'Alarmes & détection',
-  'Solutions numériques',
 ];
 
 export const Header: React.FC = () => {
@@ -111,19 +102,17 @@ export const Header: React.FC = () => {
           <nav aria-label="Navigation principale" className="hidden items-center gap-0.5 lg:flex">
             {NAV_LINKS.map((link) => {
               const isActive = active === link.href;
-              const hasSubmenu = link.href === '#services';
 
               return (
                 <div key={link.href} className="group relative">
                   <a
                     href={link.href}
                     aria-current={isActive ? 'true' : undefined}
-                    className={`relative inline-flex items-center gap-1 whitespace-nowrap px-3 py-2 font-display text-[13.5px] font-semibold transition-colors ${
+                    className={`relative inline-flex items-center whitespace-nowrap px-3 py-2 font-display text-[13.5px] font-semibold transition-colors ${
                       isActive ? 'text-ink' : 'text-ink/65 hover:text-ink'
                     }`}
                   >
                     {link.label}
-                    {hasSubmenu && <ChevronDown className="h-3.5 w-3.5 text-brand" aria-hidden="true" />}
                     <span
                       className={`absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-brand transition-transform duration-300 ${
                         isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
@@ -131,24 +120,6 @@ export const Header: React.FC = () => {
                       aria-hidden="true"
                     />
                   </a>
-
-                  {hasSubmenu && (
-                    <div className="invisible absolute left-0 top-full z-50 w-64 translate-y-2 rounded-2xl border border-line bg-white p-2 opacity-0 shadow-soft transition-all duration-200 group-hover:visible group-hover:translate-y-1 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-1 group-focus-within:opacity-100">
-                      <p className="px-3 pb-1.5 pt-2 text-[9.5px] font-bold uppercase tracking-[0.18em] text-muted">
-                        Nos services
-                      </p>
-                      {SERVICE_MENU.map((service) => (
-                        <a
-                          key={service}
-                          href="#services"
-                          className="flex items-center justify-between rounded-lg px-3 py-2 text-[12.5px] font-medium text-ink/75 transition-colors hover:bg-brand-soft hover:text-brand-deep"
-                        >
-                          {service}
-                          <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
-                        </a>
-                      ))}
-                    </div>
-                  )}
                 </div>
               );
             })}
