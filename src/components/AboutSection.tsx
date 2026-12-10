@@ -1,109 +1,117 @@
 import React from 'react';
-import { ArrowUpRight, Building2 } from 'lucide-react';
-import { COMPANY_INFO, WHY_US, WHATSAPP_MESSAGES, getWhatsAppLink } from '../data/content.ts';
+import { ArrowUpRight, CheckCircle2, MapPin, Phone } from 'lucide-react';
+import { COMPANY_INFO, WHATSAPP_MESSAGES, WHY_US, getWhatsAppLink } from '../data/content.ts';
 import { IMAGES } from '../data/images.ts';
 import { Reveal } from './Reveal.tsx';
 
 export const AboutSection: React.FC = () => {
   return (
-    <section id="a-propos" className="relative overflow-hidden bg-cream pt-6 pb-16 lg:pt-8 lg:pb-24">
-      <div
-        className="pointer-events-none absolute right-0 top-24 h-72 w-72 rounded-full bg-brand/10 blur-[100px]"
-        aria-hidden="true"
-      />
+    <section id="a-propos" className="section-pad relative overflow-hidden bg-white">
+      <div className="container-page grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+        {/* Composition photographique organique */}
+        <Reveal className="relative mx-auto w-full max-w-lg lg:max-w-none">
+          <svg
+            viewBox="0 0 500 420"
+            className="absolute -left-8 -top-6 h-[105%] w-[105%] text-brand-soft"
+            aria-hidden="true"
+          >
+            <path
+              d="M287,18 C356,12 438,52 466,124 C494,196 470,282 412,333 C354,384 260,404 184,377 C108,350 50,282 44,204 C38,126 94,62 160,36 C205,18 240,22 287,18 Z"
+              fill="currentColor"
+            />
+          </svg>
+          <div className="dot-grid-dark absolute -bottom-6 right-4 h-28 w-40 rounded opacity-30" aria-hidden="true" />
 
-      <div className="container-page relative">
-        <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-          {/* Composition visuelle */}
-          <Reveal className="relative">
-            <div className="relative mx-auto max-w-lg lg:max-w-none">
-              <div className="surface-3d overflow-hidden rounded-[2rem] border border-white/70 bg-white p-2 shadow-[0_30px_70px_-40px_rgba(8,25,42,0.5)]">
-                <img
-                  src={IMAGES.modernOffice}
-                  alt="Locaux professionnels modernes équipés et sécurisés par NeyvStore"
-                  className="aspect-[5/6] w-full rounded-[1.5rem] object-cover"
-                  loading="lazy"
-                />
-              </div>
+          <div className="relative overflow-hidden rounded-[2rem] border-[6px] border-white shadow-soft">
+            <img
+              src={IMAGES.modernOffice}
+              alt="Locaux professionnels équipés et sécurisés par NeyvStore"
+              className="aspect-[4/5] w-full object-cover"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
 
-              <div className="absolute -left-3 top-6 rounded-2xl bg-brand-deep px-4 py-3 text-white shadow-lg sm:-left-6">
-                <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-white">Un seul</p>
-                <p className="font-display text-lg font-semibold leading-none">partenaire</p>
-              </div>
+          <div className="absolute -bottom-8 right-0 w-[46%] overflow-hidden rounded-[1.5rem] border-[6px] border-white shadow-soft sm:right-6">
+            <img
+              src={IMAGES.itSupport}
+              alt="Technicien NeyvStore en intervention sur du matériel informatique"
+              className="aspect-square w-full object-cover"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
 
-              <div className="absolute -bottom-7 -right-3 hidden w-48 overflow-hidden rounded-2xl border-[6px] border-cream shadow-xl sm:block lg:-right-8">
-                <img
-                  src={IMAGES.networkRack}
-                  alt="Baie de brassage réseau câblée et organisée"
-                  className="aspect-square w-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-
-              <div className="absolute -right-2 top-10 hidden items-center gap-2 rounded-full border border-line bg-cream/95 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink shadow-md sm:flex">
-                <Building2 className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
-                Dakar, Sénégal
-              </div>
-            </div>
-          </Reveal>
-
-          {/* Texte */}
-          <Reveal delay={120}>
-            <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-deep">
-              <span className="h-px w-8 bg-brand" aria-hidden="true" />
-              Qui sommes-nous
-            </div>
-
-            <h2 className="mt-4 font-display text-3xl font-semibold leading-[1.12] text-ink sm:text-4xl lg:text-[2.85rem]">
-              Une solution technique n'a de valeur que si elle est pensée pour votre activité.
-            </h2>
-
-            <div className="mt-6 space-y-4 text-[15px] leading-[1.75] text-muted">
-              <p>
-                <strong className="font-semibold text-ink">NEYVSTORE</strong> est spécialisé dans les
-                solutions informatiques, les réseaux et la sécurité électronique à Dakar. Nous aidons
-                les entreprises, commerces et institutions sénégalaises à garder une informatique qui
-                fonctionne, un réseau qui tient la charge et des locaux surveillés — sans avoir à gérer
-                plusieurs prestataires en parallèle.
-              </p>
-              <p>
-                Notre conviction est simple : une solution technique n'a de valeur que si elle est pensée
-                pour votre activité. C'est pourquoi nous ne vendons jamais un équipement isolé. Chaque
-                intervention suit le même chemin — comprendre le besoin, concevoir la bonne solution,
-                l'installer, la configurer, puis la maintenir dans la durée.
+          <div className="absolute -top-5 right-6 inline-flex items-center gap-2.5 rounded-2xl bg-ink px-5 py-3.5 text-white shadow-soft animate-floaty">
+            <MapPin className="h-5 w-5 text-brand" aria-hidden="true" />
+            <div>
+              <p className="font-display text-[13px] font-bold leading-none">Dakar</p>
+              <p className="mt-1 text-[9.5px] font-semibold uppercase tracking-[0.12em] text-white/55">
+                &amp; environs
               </p>
             </div>
+          </div>
+        </Reveal>
 
-            <div className="mt-8">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink/70">
-                Pourquoi les entreprises nous choisissent
-              </p>
-              <ul className="mt-4 space-y-3.5">
-                {WHY_US.map((reason) => (
-                  <li key={reason} className="flex gap-3 text-[13.5px] leading-relaxed text-ink/80">
-                    <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
-                    <span>{reason}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        {/* Contenu */}
+        <Reveal delay={100}>
+          <span className="eyebrow">Qui sommes-nous ?</span>
+          <h2 className="mt-4 font-display text-3xl font-extrabold leading-[1.15] text-ink sm:text-4xl lg:text-[2.6rem]">
+            Votre partenaire pour des solutions technologiques fiables.
+          </h2>
+          <p className="mt-5 text-[14.5px] leading-relaxed text-muted">
+            NeyvStore est votre expert en solutions électroniques et réseaux à Dakar, du diagnostic
+            à la maintenance. Nous réunissons l'informatique, les infrastructures réseau et la
+            sécurité électronique sous un même toit, avec une approche simple : comprendre votre
+            environnement avant de proposer quoi que ce soit.
+          </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6">
-              <a
-                href={getWhatsAppLink(WHATSAPP_MESSAGES.general)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-brand"
-              >
-                Parlons de votre situation
-                <ArrowUpRight className="h-4 w-4 text-brand transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-              </a>
-              <span className="text-[11.5px] text-muted">
-                {COMPANY_INFO.zone} · Réponse directe
+          <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+            {WHY_US.map((item) => (
+              <li key={item} className="flex items-start gap-2.5 text-[12.5px] leading-snug text-ink/75">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8 flex flex-wrap items-center gap-5 border-t border-line pt-7">
+            <a
+              href="#services"
+              className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-ink px-6 text-[12.5px] font-bold uppercase tracking-[0.04em] text-white transition-all duration-300 ease-in-out hover:-translate-y-0.5 hover:bg-navy"
+            >
+              En savoir plus
+              <ArrowUpRight
+                className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </a>
+
+            <a
+              href={`tel:${COMPANY_INFO.phoneRaw}`}
+              className="group flex items-center gap-3 text-ink transition-colors hover:text-brand-deep"
+            >
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-brand-soft text-brand-deep transition-all duration-300 group-hover:scale-105 group-hover:bg-brand group-hover:text-ink">
+                <Phone className="h-5 w-5" aria-hidden="true" />
               </span>
-            </div>
-          </Reveal>
-        </div>
+              <span>
+                <span className="block text-[9.5px] font-bold uppercase tracking-[0.14em] text-muted">
+                  Appelez-nous
+                </span>
+                <span className="font-mono text-[13px] font-bold tabular-nums">{COMPANY_INFO.phone}</span>
+              </span>
+            </a>
+
+            <a
+              href={getWhatsAppLink(WHATSAPP_MESSAGES.general)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[12px] font-semibold text-brand-deep underline-offset-4 transition-colors hover:text-brand hover:underline"
+            >
+              Ou sur WhatsApp
+            </a>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

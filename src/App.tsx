@@ -19,6 +19,11 @@ import { FinalCta } from './components/FinalCta.tsx';
 import { Footer } from './components/Footer.tsx';
 import { LegalPage } from './components/LegalPage.tsx';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp.tsx';
+import { StatsSection } from './components/StatsSection.tsx';
+import { PortfolioSection } from './components/PortfolioSection.tsx';
+import { BlogSection } from './components/BlogSection.tsx';
+import { TeamSection } from './components/TeamSection.tsx';
+import { TestimonialsSection } from './components/TestimonialsSection.tsx';
 
 export default function App() {
   const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
@@ -27,7 +32,7 @@ export default function App() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-cream text-ink selection:bg-brand selection:text-white">
+    <div className="flex min-h-screen flex-col bg-white text-ink selection:bg-brand selection:text-ink">
       <a
         href="#accueil"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
@@ -41,14 +46,19 @@ export default function App() {
         <Hero />
         <TrustBar />
         <AboutSection />
+        <TeamSection />
         <DomainsSection />
+        <FinalCta />
+        <StatsSection />
+        <PortfolioSection />
+        <TestimonialsSection />
+        <MethodSection />
         <OffersSection />
         <SecuritySection />
-        <MethodSection />
         <PricingSection />
+        <BlogSection />
         <FaqSection />
         <ContactSection />
-        <FinalCta />
       </main>
 
       <Footer />

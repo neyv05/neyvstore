@@ -118,7 +118,7 @@ export const SecuritySection: React.FC = () => {
                 Étudier ma surveillance
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
               </a>
-              <span className="text-[11.5px] text-white/60">
+              <span className="text-[11.5px] text-white/75">
                 Estimation gratuite · Matériel facturé séparément
               </span>
             </div>

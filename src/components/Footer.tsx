@@ -1,140 +1,183 @@
 import React from 'react';
-import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
-import { Logo } from './Logo.tsx';
+import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { COMPANY_INFO, WHATSAPP_MESSAGES, getWhatsAppLink } from '../data/content.ts';
+import { Logo } from './Logo.tsx';
 
-const EXPERTISE_LINKS = [
-  { label: 'Informatique', href: '#expertises' },
-  { label: 'Réseaux & Wi-Fi', href: '#expertises' },
-  { label: 'Sécurité électronique', href: '#securite' },
-  { label: 'Digitalisation', href: '#expertises' },
+const NAVIGATION = [
+  { label: 'Accueil', href: '#accueil' },
+  { label: 'À propos', href: '#a-propos' },
+  { label: 'Services', href: '#services' },
+  { label: 'Réalisations', href: '#realisations' },
+  { label: 'Contact', href: '#contact' },
 ];
 
-const OFFER_LINKS = [
-  { label: 'Neyvstore Diagnostic', href: '#offres' },
-  { label: 'Neyvstore Care', href: '#offres' },
-  { label: 'Neyvstore Security', href: '#securite' },
-  { label: 'Neyvstore Digital', href: '#offres' },
+const SERVICES = [
+  'Maintenance informatique',
+  'Infrastructure réseau',
+  'Vidéosurveillance',
+  "Contrôle d'accès",
+  'Alarmes & détection',
+  'Solutions numériques',
 ];
 
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden bg-[#06121f] text-white">
+    <footer className="relative overflow-hidden bg-ink text-white">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand/60 to-transparent" aria-hidden="true" />
       <div
-        className="pointer-events-none absolute inset-0 grid-lines-dark opacity-30 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]"
+        className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-brand/10 blur-[120px]"
         aria-hidden="true"
       />
 
-      <div className="container-page relative pt-16">
-        <div className="grid gap-10 lg:grid-cols-12">
+      <div className="container-page relative py-14 lg:py-16">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          {/* Marque */}
           <div className="lg:col-span-4">
-            <a href="#accueil" aria-label="NeyvStore — haut de page">
-              <Logo variant="light" size="md" />
-            </a>
-            <p className="mt-5 max-w-xs text-[13px] leading-[1.75] text-white/60">
-              Solutions informatiques, réseaux et sécurité électronique.
-              Nous aidons les entreprises, commerces et institutions à Dakar à garder des systèmes
-              fiables et des locaux surveillés.
+            <Logo variant="light" size="md" />
+            <p className="mt-5 max-w-xs text-[11px] font-bold uppercase tracking-[0.16em] text-brand">
+              {COMPANY_INFO.slogan}
             </p>
-            <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-brand">
-              Sécurisez ce qui compte.
+            <p className="mt-4 max-w-sm text-[13px] leading-relaxed text-white/55">
+              Solutions informatiques, infrastructures réseau et sécurité électronique à Dakar.
+              Installation, configuration et maintenance.
             </p>
+            <div className="mt-6 flex gap-2">
+              <a
+                href={getWhatsAppLink(WHATSAPP_MESSAGES.general)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp NeyvStore"
+                className="grid h-9 w-9 place-items-center rounded-full border border-white/15 text-white/70 transition-all duration-300 ease-in-out hover:-translate-y-0.5 hover:border-brand hover:bg-brand hover:text-ink"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href={`tel:${COMPANY_INFO.phoneRaw}`}
+                aria-label="Appeler NeyvStore"
+                className="grid h-9 w-9 place-items-center rounded-full border border-white/15 text-white/70 transition-all duration-300 ease-in-out hover:-translate-y-0.5 hover:border-brand hover:bg-brand hover:text-ink"
+              >
+                <Phone className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href={`mailto:${COMPANY_INFO.email}`}
+                aria-label="Écrire à NeyvStore"
+                className="grid h-9 w-9 place-items-center rounded-full border border-white/15 text-white/70 transition-all duration-300 ease-in-out hover:-translate-y-0.5 hover:border-brand hover:bg-brand hover:text-ink"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
-          <div className="lg:col-span-2">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60">
-              Expertises
-            </p>
-            <ul className="mt-4 space-y-2.5">
-              {EXPERTISE_LINKS.map((link) => (
+          {/* Navigation */}
+          <nav aria-label="Navigation du pied de page" className="lg:col-span-2">
+            <h2 className="font-display text-[12px] font-extrabold uppercase tracking-[0.14em] text-white">
+              Navigation
+            </h2>
+            <ul className="mt-5 space-y-3">
+              {NAVIGATION.map((link) => (
                 <li key={link.label}>
-                  <a href={link.href} className="text-[12.5px] text-white/60 transition-colors hover:text-white">
+                  <a
+                    href={link.href}
+                    className="group inline-flex items-center gap-2 text-[12.5px] text-white/55 transition-colors hover:text-white"
+                  >
+                    <span
+                      className="h-1 w-1 rounded-full bg-brand opacity-0 transition-opacity group-hover:opacity-100"
+                      aria-hidden="true"
+                    />
                     {link.label}
                   </a>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          <div className="lg:col-span-2">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60">
-              Offres
-            </p>
-            <ul className="mt-4 space-y-2.5">
-              {OFFER_LINKS.map((link) => (
-                <li key={link.label}>
-                  <a href={link.href} className="text-[12.5px] text-white/60 transition-colors hover:text-white">
-                    {link.label}
+          {/* Services */}
+          <nav aria-label="Services du pied de page" className="lg:col-span-3">
+            <h2 className="font-display text-[12px] font-extrabold uppercase tracking-[0.14em] text-white">
+              Services
+            </h2>
+            <ul className="mt-5 space-y-3">
+              {SERVICES.map((service) => (
+                <li key={service}>
+                  <a
+                    href="#services"
+                    className="group inline-flex items-center gap-2 text-[12.5px] text-white/55 transition-colors hover:text-white"
+                  >
+                    <span
+                      className="h-1 w-1 rounded-full bg-brand opacity-0 transition-opacity group-hover:opacity-100"
+                      aria-hidden="true"
+                    />
+                    {service}
                   </a>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          <div className="lg:col-span-4">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60">
+          {/* Contact */}
+          <div className="lg:col-span-3">
+            <h2 className="font-display text-[12px] font-extrabold uppercase tracking-[0.14em] text-white">
               Contact
-            </p>
-            <ul className="mt-4 space-y-3">
-              <li>
-                <a
-                  href={`tel:${COMPANY_INFO.phoneRaw}`}
-                  className="flex items-center gap-3 text-[12.5px] text-white/70 transition-colors hover:text-white"
-                >
-                  <Phone className="h-4 w-4 text-brand" aria-hidden="true" />
-                  {COMPANY_INFO.phone}
-                </a>
+            </h2>
+            <ul className="mt-5 space-y-3.5 text-[12.5px] text-white/55">
+              <li className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+                Dakar, Sénégal
               </li>
-              <li>
-                <a
-                  href={`mailto:${COMPANY_INFO.email}`}
-                  className="flex items-center gap-3 text-[12.5px] text-white/70 transition-colors hover:text-white"
-                >
-                  <Mail className="h-4 w-4 text-brand" aria-hidden="true" />
+              <li className="flex items-start gap-2.5">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+                <a href={`mailto:${COMPANY_INFO.email}`} className="transition-colors hover:text-white">
                   {COMPANY_INFO.email}
                 </a>
               </li>
-              <li className="flex items-center gap-3 text-[12.5px] text-white/70">
-                <MapPin className="h-4 w-4 text-brand" aria-hidden="true" />
-                {COMPANY_INFO.zone}, Sénégal
+              <li className="flex items-start gap-2.5">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+                <a
+                  href={`tel:${COMPANY_INFO.phoneRaw}`}
+                  className="font-mono tabular-nums transition-colors hover:text-white"
+                >
+                  {COMPANY_INFO.phone}
+                </a>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+                <a
+                  href={getWhatsAppLink(WHATSAPP_MESSAGES.general)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-white"
+                >
+                  WhatsApp
+                </a>
               </li>
             </ul>
 
             <a
-              href={getWhatsAppLink(WHATSAPP_MESSAGES.general)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group mt-5 inline-flex items-center gap-2 rounded-full bg-brand-deep px-4 py-2.5 text-[11.5px] font-semibold text-white transition-colors hover:bg-brand-deeper"
+              href="#contact"
+              className="group mt-6 inline-flex min-h-10 items-center gap-2 rounded-xl bg-brand px-4 text-[11px] font-bold uppercase tracking-[0.06em] text-ink transition-all duration-300 ease-in-out hover:-translate-y-0.5 hover:bg-brand-dark"
             >
-              WhatsApp direct
-              <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+              Demander un devis
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pb-8 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[11px] text-white/60">
-            © {currentYear} NeyvStore. Tous droits réservés.
-          </p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-white/60">
-            <span>Dakar, Sénégal</span>
-            <a
-              href="/mentions-legales/"
-              className="font-semibold text-white/60 underline-offset-2 transition-colors hover:text-white hover:underline"
-            >
-              Mentions légales &amp; confidentialité
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-[11.5px] text-white/60 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {currentYear} NEYVSTORE. Tous droits réservés.</p>
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
+            <a href="/mentions-legales" className="transition-colors hover:text-white/80">
+              Mentions légales
+            </a>
+            <a href="/mentions-legales" className="transition-colors hover:text-white/80">
+              Politique de confidentialité
+            </a>
+            <a href="/mentions-legales" className="transition-colors hover:text-white/80">
+              Conditions d'utilisation
             </a>
           </div>
         </div>
-
-        <p
-          className="pointer-events-none select-none overflow-hidden pb-2 text-center font-display text-[clamp(3.2rem,13vw,10rem)] font-bold leading-[0.8] tracking-[-0.07em] text-white/[0.04]"
-          aria-hidden="true"
-        >
-          NEYVSTORE
-        </p>
       </div>
     </footer>
   );

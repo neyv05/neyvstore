@@ -594,3 +594,33 @@ export const LEGAL_INFO = {
   lastUpdated: '23 novembre 2026',
 };
 
+/* ------------------------------------------------------------------------ */
+/* Équipe & témoignages                                                      */
+/* Remplir uniquement avec des informations réelles et vérifiées.            */
+/* Les sections correspondantes ne s'affichent que si les listes ne sont     */
+/* pas vides (aucun contenu fictif n'est jamais généré).                      */
+/* ------------------------------------------------------------------------ */
+
+export interface TeamMember {
+  name: string;
+  role: string;
+  bio: string;
+  /** Chemin d'un visuel réel (ex. IMAGES.teamMeeting) — initiales en repli. */
+  image?: string;
+  socials?: { label: string; url: string }[];
+}
+
+export const TEAM_MEMBERS: TeamMember[] = [];
+
+export interface ClientTestimonial {
+  quote: string;
+  clientName: string;
+  company?: string;
+  /** Note réelle de 1 à 5. */
+  rating: 1 | 2 | 3 | 4 | 5;
+  /** Visuel réel du client — initiales en repli. */
+  avatar?: string;
+}
+
+export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [];
+

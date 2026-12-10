@@ -37,19 +37,19 @@ export const Logo: React.FC<LogoProps> = ({
       >
         <polygon
           points="256,16 476,143 476,369 256,496 36,369 36,143"
-          fill="#08192A"
-          stroke="#E8722A"
+          fill="#0A192F"
+          stroke="#FF6B00"
           strokeWidth="26"
           strokeLinejoin="round"
         />
-        <line x1="154" y1="172" x2="154" y2="356" stroke="#E8722A" strokeWidth="16" strokeLinecap="round" />
-        <line x1="154" y1="172" x2="358" y2="356" stroke="#E8722A" strokeWidth="16" strokeLinecap="round" />
-        <line x1="358" y1="172" x2="358" y2="356" stroke="#E8722A" strokeWidth="16" strokeLinecap="round" />
-        <circle cx="256" cy="264" r="15" fill="#E8722A" />
-        <circle cx="154" cy="172" r="27" fill="#FFFFFF" stroke="#E8722A" strokeWidth="9" />
-        <circle cx="154" cy="356" r="27" fill="#FFFFFF" stroke="#E8722A" strokeWidth="9" />
-        <circle cx="358" cy="172" r="27" fill="#FFFFFF" stroke="#E8722A" strokeWidth="9" />
-        <circle cx="358" cy="356" r="27" fill="#FFFFFF" stroke="#E8722A" strokeWidth="9" />
+        <line x1="154" y1="172" x2="154" y2="356" stroke="#FF6B00" strokeWidth="16" strokeLinecap="round" />
+        <line x1="154" y1="172" x2="358" y2="356" stroke="#FF6B00" strokeWidth="16" strokeLinecap="round" />
+        <line x1="358" y1="172" x2="358" y2="356" stroke="#FF6B00" strokeWidth="16" strokeLinecap="round" />
+        <circle cx="256" cy="264" r="15" fill="#FF6B00" />
+        <circle cx="154" cy="172" r="27" fill="#FFFFFF" stroke="#FF6B00" strokeWidth="9" />
+        <circle cx="154" cy="356" r="27" fill="#FFFFFF" stroke="#FF6B00" strokeWidth="9" />
+        <circle cx="358" cy="172" r="27" fill="#FFFFFF" stroke="#FF6B00" strokeWidth="9" />
+        <circle cx="358" cy="356" r="27" fill="#FFFFFF" stroke="#FF6B00" strokeWidth="9" />
       </svg>
 
       {!standalone && (
@@ -58,7 +58,7 @@ export const Logo: React.FC<LogoProps> = ({
             isLight ? 'text-white' : 'text-ink'
           }`}
         >
-          NEYV<span className="text-brand">STORE</span>
+          NEYV<span className={isLight ? 'text-brand' : 'text-brand-deep'}>STORE</span>
         </span>
       )}
     </div>

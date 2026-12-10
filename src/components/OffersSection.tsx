@@ -141,7 +141,7 @@ export const OffersSection: React.FC = () => {
                       className={`mt-5 rounded-xl border px-3.5 py-2.5 text-[11px] leading-relaxed ${
                         highlighted
                           ? 'border-white/15 bg-white/5 text-white/60'
-                          : 'border-brand/20 bg-brand-soft/60 text-brand-deep'
+                          : 'border-brand/20 bg-brand-soft/60 text-brand-deeper'
                       }`}
                     >
                       {offer.notes.join(' · ')}
