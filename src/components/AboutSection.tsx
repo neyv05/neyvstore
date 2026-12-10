@@ -7,7 +7,7 @@ import { Reveal } from './Reveal.tsx';
 export const AboutSection: React.FC = () => {
   return (
     <section id="a-propos" className="section-pad relative overflow-hidden bg-white">
-      <div className="container-page grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+      <div className="container-page grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
         {/* Composition photographique organique */}
         <Reveal className="relative mx-auto w-full max-w-lg lg:max-w-none">
           <svg

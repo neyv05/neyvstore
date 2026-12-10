@@ -21,7 +21,7 @@ export const PricingSection: React.FC = () => {
   const activeCategory = PRICING_DATA.categories[activeIndex];
 
   return (
-    <section id="tarifs" className="relative bg-cream pt-6 pb-16 lg:pt-8 lg:pb-24">
+    <section id="tarifs" className="relative bg-cream pt-6 pb-12 lg:pt-8 lg:pb-16">
       <div className="container-page">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <Reveal className="max-w-2xl">
@@ -48,7 +48,7 @@ export const PricingSection: React.FC = () => {
 
         {/* Onglets */}
         <div
-          className="mt-10 inline-flex flex-wrap gap-1 rounded-full border border-line bg-white/60 p-1.5"
+          className="mt-8 inline-flex flex-wrap gap-1 rounded-full border border-line bg-white/60 p-1.5"
           role="tablist"
           aria-label="Catégories tarifaires"
         >

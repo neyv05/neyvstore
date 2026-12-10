@@ -51,7 +51,7 @@ export const ContactSection: React.FC = () => {
   const whatsappUrl = `${COMPANY_INFO.whatsappUrl}?text=${encodeURIComponent(message)}`;
 
   return (
-    <section id="contact" className="bg-cream pt-6 pb-16 lg:pt-8 lg:pb-24">
+    <section id="contact" className="bg-cream pt-6 pb-12 lg:pt-8 lg:pb-16">
       <Reveal className="container-page">
         <div className="relative overflow-hidden rounded-[2.25rem] bg-ink text-white shadow-[0_40px_90px_-50px_rgba(8,25,42,0.7)] lg:rounded-[2.75rem]">
           <div

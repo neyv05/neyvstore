@@ -18,7 +18,7 @@ export const MethodSection: React.FC = () => {
           />
         </Reveal>
 
-        <div className="relative mt-14">
+        <div className="relative mt-10">
           {/* Ligne horizontale desktop */}
           <div
             className="absolute left-[12.5%] right-[12.5%] top-8 hidden border-t-2 border-dashed border-brand/40 lg:block"

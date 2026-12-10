@@ -78,7 +78,7 @@ const Indicator: React.FC<(typeof INDICATORS)[number]> = ({ value, suffix, label
 
 export const StatsSection: React.FC = () => {
   return (
-    <section aria-label="NeyvStore en chiffres" className="relative overflow-hidden bg-ink py-16 text-white lg:py-24">
+    <section aria-label="NeyvStore en chiffres" className="relative overflow-hidden bg-ink py-12 text-white lg:py-16">
       <img
         src={IMAGES.heroInfrastructure}
         alt=""
@@ -89,7 +89,7 @@ export const StatsSection: React.FC = () => {
       <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/70" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-0 dot-grid-dark opacity-10" aria-hidden="true" />
 
-      <div className="container-page relative grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div className="container-page relative grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
         <div>
           <span className="eyebrow eyebrow-light">Notre expertise en chiffres</span>
           <h2 className="mt-4 max-w-md font-display text-3xl font-extrabold leading-[1.15] text-white sm:text-4xl lg:text-[2.6rem]">

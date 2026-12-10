@@ -100,7 +100,7 @@
   }
 
   .section-pad {
-    padding-block: clamp(4rem, 7vw, 6.5rem);
+    padding-block: clamp(2.75rem, 4.5vw, 4rem);
   }
 
   .eyebrow {

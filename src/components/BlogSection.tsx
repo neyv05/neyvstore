@@ -53,7 +53,7 @@ export const BlogSection: React.FC = () => {
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-9 grid gap-6 md:grid-cols-3">
           {ARTICLES.map((article, index) => {
             const isOpen = openIndex === index;
             return (
@@ -115,7 +115,7 @@ export const BlogSection: React.FC = () => {
           })}
         </div>
 
-        <div className="mt-10 flex justify-center">
+        <div className="mt-8 flex justify-center">
           <a
             href="#faq"
             className="group inline-flex items-center gap-2 rounded-xl border border-line bg-cream px-5 py-3 text-[12px] font-bold uppercase tracking-[0.05em] text-ink transition-all duration-300 ease-in-out hover:-translate-y-0.5 hover:border-brand/50 hover:text-brand-deep"

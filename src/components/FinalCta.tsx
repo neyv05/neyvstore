@@ -5,7 +5,7 @@ import { COMPANY_INFO, WHATSAPP_MESSAGES, getWhatsAppLink } from '../data/conten
 /** Bandeau CTA marine avec accents orange. */
 export const FinalCta: React.FC = () => {
   return (
-    <section aria-label="Demander un devis" className="relative overflow-hidden bg-ink py-14 text-white lg:py-16">
+    <section aria-label="Demander un devis" className="relative overflow-hidden bg-ink py-10 text-white lg:py-12">
       <div
         className="pointer-events-none absolute inset-0 grid-lines-dark opacity-30 [mask-image:radial-gradient(ellipse_at_50%_50%,black,transparent_75%)]"
         aria-hidden="true"

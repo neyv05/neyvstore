@@ -27,7 +27,7 @@ export const TestimonialsSection: React.FC = () => {
   return (
     <section
       aria-label="Témoignages clients"
-      className="relative overflow-hidden bg-ink py-16 text-white lg:py-24"
+      className="relative overflow-hidden bg-ink py-12 text-white lg:py-16"
     >
       <div
         className="pointer-events-none absolute -right-24 top-10 h-80 w-80 rounded-full bg-brand/12 blur-[110px]"
@@ -44,7 +44,7 @@ export const TestimonialsSection: React.FC = () => {
           />
         </Reveal>
 
-        <Reveal delay={100} className="mx-auto mt-12 max-w-3xl">
+        <Reveal delay={100} className="mx-auto mt-9 max-w-3xl">
           <figure className="relative rounded-3xl border border-white/10 bg-white p-7 text-ink shadow-soft sm:p-10">
             <Quote className="absolute right-7 top-7 h-10 w-10 text-brand-soft" aria-hidden="true" />
 

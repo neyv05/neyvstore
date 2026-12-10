@@ -31,7 +31,7 @@ export const Footer: React.FC = () => {
         aria-hidden="true"
       />
 
-      <div className="container-page relative py-14 lg:py-16">
+      <div className="container-page relative py-10 lg:py-12">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Marque */}
           <div className="lg:col-span-4">
@@ -164,7 +164,7 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-[11.5px] text-white/60 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-9 flex flex-col gap-3 border-t border-white/10 pt-6 text-[11.5px] text-white/60 sm:flex-row sm:items-center sm:justify-between">
           <p>© {currentYear} NEYVSTORE. Tous droits réservés.</p>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             <a href="/mentions-legales" className="transition-colors hover:text-white/80">

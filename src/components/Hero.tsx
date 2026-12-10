@@ -22,7 +22,7 @@ export const Hero: React.FC = () => {
         aria-hidden="true"
       />
 
-      <div className="container-page relative grid items-center gap-12 pb-24 pt-12 sm:pt-16 lg:grid-cols-12 lg:gap-10 lg:pb-32 lg:pt-20">
+      <div className="container-page relative grid items-center gap-10 pb-16 pt-8 sm:pt-10 lg:grid-cols-12 lg:gap-10 lg:pb-20 lg:pt-14">
         <div className="lg:col-span-6">
           <div className="inline-flex motion-safe:animate-[rise-in_0.7s_cubic-bezier(0.22,1,0.36,1)_both] items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-white/80 backdrop-blur">
             <span

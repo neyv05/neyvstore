@@ -66,7 +66,7 @@ export const DomainsSection: React.FC = () => {
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-9 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((service, index) => {
             const Icon = service.icon;
             return (

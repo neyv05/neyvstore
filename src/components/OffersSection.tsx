@@ -20,7 +20,7 @@ const ICONS: Record<string, React.ReactNode> = {
 
 export const OffersSection: React.FC = () => {
   return (
-    <section id="offres" className="relative bg-cream pt-6 pb-16 lg:pt-8 lg:pb-24">
+    <section id="offres" className="relative bg-cream pt-6 pb-12 lg:pt-8 lg:pb-16">
       <div className="container-page">
         <Reveal className="max-w-3xl">
           <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-deep">
@@ -37,7 +37,7 @@ export const OffersSection: React.FC = () => {
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
+        <div className="mt-9 grid gap-5 md:grid-cols-2">
           {SOLUTIONS.map((offer, index) => {
             const highlighted = offer.highlight;
             return (
@@ -187,7 +187,7 @@ export const OffersSection: React.FC = () => {
         </div>
 
         <Reveal delay={120}>
-          <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-line pt-6 text-center sm:flex-row sm:text-left">
+          <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-line pt-6 text-center sm:flex-row sm:text-left">
             <p className="text-[12px] text-muted">
               Tous nos tarifs sont indicatifs et s'adaptent à la configuration réelle de vos locaux.
             </p>

@@ -4,7 +4,7 @@ import { COMPANY_INFO, HOSTING_DETAILS, HOSTING_PROVIDER, LEGAL_INFO } from '../
 import { Logo } from './Logo.tsx';
 
 const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
-  <section className="mt-10">
+  <section className="mt-8">
     <h2 className="font-display text-xl font-semibold text-ink">{title}</h2>
     <div className="mt-3 space-y-3 text-[14px] leading-[1.8] text-muted">{children}</div>
   </section>
@@ -35,7 +35,7 @@ export const LegalPage: React.FC = () => {
         </div>
       </header>
 
-      <main className="container-page max-w-3xl flex-1 py-14 lg:py-20">
+      <main className="container-page max-w-3xl flex-1 py-10 lg:py-14">
         <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-deep">
           <span className="h-px w-8 bg-brand" aria-hidden="true" />
           Informations légales
@@ -132,7 +132,7 @@ export const LegalPage: React.FC = () => {
           </p>
         </Section>
 
-        <div className="mt-12 flex items-start gap-3 rounded-2xl border border-line bg-white p-5">
+        <div className="mt-9 flex items-start gap-3 rounded-2xl border border-line bg-white p-5">
           <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand-deep" aria-hidden="true" />
           <p className="text-[13px] leading-relaxed text-muted">
             Une question sur ces mentions ou sur vos données ? Écrivez-nous à{' '}

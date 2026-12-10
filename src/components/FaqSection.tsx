@@ -7,9 +7,9 @@ export const FaqSection: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="bg-white pt-6 pb-16 lg:pt-8 lg:pb-24">
+    <section id="faq" className="bg-white pt-6 pb-12 lg:pt-8 lg:pb-16">
       <div className="container-page">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <Reveal className="lg:col-span-4">
             <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-deep">
               <span className="h-px w-8 bg-brand" aria-hidden="true" />

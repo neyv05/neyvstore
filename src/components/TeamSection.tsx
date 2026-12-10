@@ -30,7 +30,7 @@ export const TeamSection: React.FC = () => {
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {TEAM_MEMBERS.map((member, index) => (
             <Reveal key={member.name} delay={index * 80}>
               <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-card transition-all duration-300 ease-in-out hover:-translate-y-1.5 hover:border-brand/40 hover:shadow-[0_24px_50px_-24px_rgba(255,107,0,0.25)]">

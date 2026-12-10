@@ -30,7 +30,7 @@ const CHAIN_ICONS: Record<string, React.ReactNode> = {
 
 export const SecuritySection: React.FC = () => {
   return (
-    <section id="securite" className="relative overflow-hidden bg-[#071523] pt-12 pb-16 text-white lg:pt-16 lg:pb-24">
+    <section id="securite" className="relative overflow-hidden bg-[#071523] pt-10 pb-12 text-white lg:pt-12 lg:pb-16">
       <div
         className="pointer-events-none absolute inset-0 dot-grid-dark opacity-40 [mask-image:radial-gradient(ellipse_at_30%_20%,black,transparent_75%)]"
         aria-hidden="true"
@@ -41,7 +41,7 @@ export const SecuritySection: React.FC = () => {
       />
 
       <div className="container-page relative">
-        <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <Reveal className="relative">
             <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-navy shadow-2xl">
               <img
@@ -127,7 +127,7 @@ export const SecuritySection: React.FC = () => {
 
         {/* Architecture */}
         <Reveal delay={80}>
-          <div className="mt-16 rounded-[1.75rem] border border-white/10 bg-white/[0.04] p-6 lg:p-8">
+          <div className="mt-12 rounded-[1.75rem] border border-white/10 bg-white/[0.04] p-6 lg:p-8">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand">

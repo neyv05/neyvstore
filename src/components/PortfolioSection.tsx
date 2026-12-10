@@ -32,7 +32,7 @@ const INTERVENTIONS = [
 
 export const PortfolioSection: React.FC = () => {
   return (
-    <section id="realisations" className="relative overflow-hidden bg-ink py-16 text-white lg:py-24">
+    <section id="realisations" className="relative overflow-hidden bg-ink py-12 text-white lg:py-16">
       <div
         className="pointer-events-none absolute -right-24 top-10 h-80 w-80 rounded-full bg-brand/15 blur-[110px]"
         aria-hidden="true"
@@ -61,7 +61,7 @@ export const PortfolioSection: React.FC = () => {
           </Reveal>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-9 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {INTERVENTIONS.map((item, index) => (
             <Reveal key={item.title} delay={index * 80}>
               <a
