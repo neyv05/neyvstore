@@ -1,10 +1,11 @@
 import React from 'react';
-import { Headphones, PenTool, Search, Wrench } from 'lucide-react';
+import { LifeBuoy, PenTool, Search, Settings, Wrench } from 'lucide-react';
 import { PROCESS_STEPS } from '../data/content.ts';
 import { Reveal } from './Reveal.tsx';
 import { SectionHeading } from './ui/SectionHeading.tsx';
 
-const STEP_ICONS = [Search, PenTool, Wrench, Headphones];
+// Une icône par étape : Comprendre, Concevoir, Installer, Configurer, Maintenir.
+const STEP_ICONS = [Search, PenTool, Wrench, Settings, LifeBuoy];
 
 export const MethodSection: React.FC = () => {
   return (
@@ -14,14 +15,14 @@ export const MethodSection: React.FC = () => {
           <SectionHeading
             eyebrow="Notre méthode"
             title="Une approche structurée, de l'analyse à la réalisation."
-            description="Quatre étapes, un seul objectif : une installation qui fonctionne et qui dure."
+            description="Cinq étapes, un seul objectif : une installation qui fonctionne et qui dure."
           />
         </Reveal>
 
         <div className="relative mt-10">
           {/* Ligne horizontale desktop */}
           <div
-            className="absolute left-[12.5%] right-[12.5%] top-8 hidden border-t-2 border-dashed border-brand/40 lg:block"
+            className="absolute left-[10%] right-[10%] top-8 hidden border-t-2 border-dashed border-brand/40 lg:block"
             aria-hidden="true"
           />
           {/* Timeline verticale mobile */}
@@ -30,7 +31,7 @@ export const MethodSection: React.FC = () => {
             aria-hidden="true"
           />
 
-          <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
             {PROCESS_STEPS.map((step, index) => {
               const Icon = STEP_ICONS[index % STEP_ICONS.length];
               return (
